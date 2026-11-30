@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50+Money 会員期間の再開のお申し込み</title><meta name="robots" content="noindex,nofollow">
+<!-- 会員期間の再開のお申し込み（島さんの決定 2026-11-13・2026-11-30 判断シート Q1 A・Q2 A）。
+     消す30日前のメール（member-delete の buildExpiryMail）からリンクする。アプリの中からはリンクしない（Apple 3.1.1・Google の支払いの決まり）。
+     送り先はサーバーの処理 member-delete-restart（倉庫 50plusmoney/app）。運営のメール contact@50plusmoney.com に1通届く。
+     元のファイル：メイン作業場/projects/50plusMoney/資料/規約のページ_2026-11-07/restart/index_src.html（sb_publishable_2DSB2rSFSmbJgbxGMf6q0g_EbimxJpO を公開してよい鍵に置きかえて載せる） -->
+<style>
+:root{--bg:#FFFFFF;--ink:#222222;--muted:#5F5A4E;--line:#E7E1CC;--soft:#FDF7DD;--accent:#7A5A00;--err:#B3261E;--field:#FFFFFF;--field-line:#BDB6A2;--btn-ink:#FFFFFF;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#1B1A17;--ink:#F2EFE6;--muted:#BDB6A2;--line:#3A372E;--soft:#2A2820;--accent:#F2C94C;--err:#FFB4AB;--field:#24231F;--field-line:#5A5547;--btn-ink:#1B1A17;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:17px;line-height:1.85;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.wrap{max-width:36em;margin:0 auto;padding:28px max(18px,env(safe-area-inset-left,0px)) 48px max(18px,env(safe-area-inset-right,0px))}
+header.site{border-bottom:1px solid var(--line);margin-bottom:8px;padding-bottom:10px;font-weight:700;font-size:18px}
+h1{font-size:26px;line-height:1.45;margin:12px 0 12px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+sup{font-size:.6em;line-height:0}
+form{margin-top:22px;display:flex;flex-direction:column;gap:20px}
+.f label{display:block;font-weight:700}
+.f .req,.f .opt{font-weight:400;font-size:15px}
+.f .help{display:block;color:var(--muted);font-size:15px;line-height:1.7;margin:2px 0 6px}
+input[type=email],input[type=text],textarea{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--field-line);border-radius:8px;background:var(--field);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:15px;margin-top:4px}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+button{font:inherit;font-weight:700;font-size:18px;background:var(--accent);color:var(--btn-ink);border:0;border-radius:10px;padding:14px;width:100%;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.small{font-size:15px;color:var(--muted)}
+.alert{border:1px solid var(--err);border-radius:8px;padding:10px 12px;color:var(--err);font-size:15px}
+.nw{white-space:nowrap}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style></head><body><div class="wrap"><header class="site">50<sup>+</sup>Money</header>
+<main>
+<section id="form-view">
+<h1>会員期間の<wbr>再開の<wbr>お申し込み</h1>
+<p>50+Moneyの<wbr>会員期間が<wbr>終了し、<wbr>引き続き<wbr>ご利用を<wbr>希望される<wbr>方は、<wbr>こちらから<wbr>お申し込みください。</p>
+<p>運営事務局から、<wbr>再開の<wbr>方法を<wbr>メールで<wbr>ご案内します。</p>
+<p>アカウントと<wbr>データの<wbr>削除予定日の<wbr>前日までに<wbr>お申し込みください。</p>
+<form id="f" novalidate>
+<div class="f"><label for="email">登録している<wbr>メールアドレス<span class="req">（必須）</span></label>
+<span class="help" id="email-help">50+Moneyへの<wbr>ログインに<wbr>使っている<wbr>メールアドレスを<wbr>入力してください。<wbr>AppleやGoogleの<wbr>アカウントで<wbr>ログインしている<wbr>方は、<wbr>そのアカウントの<wbr>メールアドレスを<wbr>入力してください。</span>
+<input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="email-help email-err" required>
+<div class="err" id="email-err" hidden></div></div>
+<div class="f"><label for="nickname">ニックネーム<span class="opt">（任意）</span></label>
+<span class="help" id="nickname-help">アプリで<wbr>使っていた<wbr>ニックネームを<wbr>入力してください。</span>
+<input type="text" id="nickname" name="nickname" autocomplete="nickname" maxlength="50" aria-describedby="nickname-help"></div>
+<div class="f"><label for="message">ご質問・<wbr>ご要望<span class="opt">（任意）</span></label>
+<textarea id="message" name="message" maxlength="2000"></textarea></div>
+<div class="trap" aria-hidden="true"><label for="website">ウェブサイト</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="alert" id="send-err" role="alert" hidden>送信できませんでした。<wbr>しばらくしてから、<wbr>もう一度<wbr>お試しください。<wbr>何度試しても<wbr>送信できない<wbr>場合は、<wbr><span class="nw">contact@50plusmoney.com</span> <wbr>までご連絡ください。</div>
+<div><button type="submit" id="submit">申し込む</button>
+<p class="small" style="margin-top:10px">ご入力いただいた<wbr>情報は、<wbr><a href="../privacy/">プライバシーポリシー</a>に<wbr>基づいて<wbr>取り扱います。</p></div>
+</form>
+</section>
+<section id="done-view" hidden tabindex="-1">
+<h1>お申し込みを<wbr>受け付けました</h1>
+<p>ご入力いただいた<wbr>メールアドレスに、<wbr>運営事務局から<wbr>ご案内を<wbr>お送りします。</p>
+<p>ご案内まで<wbr>数日かかる<wbr>場合があります<wbr>（土日祝日は<wbr>休業）。<wbr>お申し込みの<wbr>時点では、<wbr>会員期間は<wbr>まだ<wbr>再開されません。</p>
+<p>数日たっても<wbr>ご案内が<wbr>届かない<wbr>場合は、<wbr><span class="nw">contact@50plusmoney.com</span> <wbr>までご連絡ください。</p>
+</section>
+</main>
+<footer>株式会社シャガ　50+Money運営事務局　〒107-0062 東京都港区南青山2丁目2番15号 942　問い合わせ：contact@50plusmoney.com</footer>
+</div>
+<script>
+(function(){
+  var ENDPOINT='https://ecioxiwdsgxxlnfxwfcx.supabase.co/functions/v1/member-delete-restart';
+  var KEY='sb_publishable_2DSB2rSFSmbJgbxGMf6q0g_EbimxJpO';
+  var RE=/^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[^\s@<>()",;:\\[\]]+$/;
+  var f=document.getElementById('f'),email=document.getElementById('email'),eErr=document.getElementById('email-err');
+  var sendErr=document.getElementById('send-err'),btn=document.getElementById('submit');
+  function setErr(msg){ if(msg){eErr.textContent=msg;eErr.hidden=false;email.setAttribute('aria-invalid','true');} else {eErr.hidden=true;email.removeAttribute('aria-invalid');} }
+  function check(){ var v=email.value.trim(); if(!v){setErr('メールアドレスを入力してください。');return false;} if(v.length>254||!RE.test(v)){setErr('メールアドレスの形式が正しくありません。');return false;} setErr('');return true; }
+  email.addEventListener('blur',function(){ if(email.value.trim()) check(); });
+  email.addEventListener('input',function(){ if(!eErr.hidden) check(); });
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault(); sendErr.hidden=true;
+    if(!check()){ email.focus(); return; }
+    btn.disabled=true; btn.textContent='送信しています';
+    var body=JSON.stringify({email:email.value.trim(),nickname:document.getElementById('nickname').value.trim(),message:document.getElementById('message').value,website:document.getElementById('website').value});
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:body})
+      .then(function(r){ if(r.status===400){ setErr('メールアドレスの形式が正しくありません。'); email.focus(); throw 0; } if(!r.ok) throw 1; return r.json(); })
+      .then(function(j){ if(!j||j.ok!==true) throw 1; document.getElementById('form-view').hidden=true; var d=document.getElementById('done-view'); d.hidden=false; window.scrollTo(0,0); d.focus(); })
+      .catch(function(e){ if(e!==0){ sendErr.hidden=false; } btn.disabled=false; btn.textContent='申し込む'; });
+  });
+})();
+</script>
+</body></html>
